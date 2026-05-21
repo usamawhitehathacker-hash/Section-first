@@ -40,7 +40,7 @@
   assign dropdown_heading = section.settings.dropdown_heading
   assign border_color = section.settings.border_color
   assign accent_color = section.settings.accent_color
-  assign menu_height = section.settings.menu_height
+  assign menu_height = section.settings.bar_height
   assign dropdown_padding = section.settings.dropdown_padding
   assign font_size_main = section.settings.font_size_main
   assign font_size_sub = section.settings.font_size_sub
@@ -771,11 +771,11 @@
     },
     {
       "type": "range",
-      "id": "menu_height",
-      "label": "Header height",
-      "min": 50,
+      "id": "bar_height",
+      "label": "Bar / Header height",
+      "min": 30,
       "max": 140,
-      "step": 5,
+      "step": 1,
       "unit": "px",
       "default": 80
     },
