@@ -1,0 +1,43 @@
+{%- comment -%}
+  Mega Menu Promo Snippet
+  Renders the featured image / promotional card inside a mega dropdown
+  Params:
+    - featured_image (image): Image object
+    - promo_heading (string): Promotional heading text
+    - promo_subheading (string): Promotional subheading text
+    - promo_button_text (string): CTA button label
+    - promo_button_link (url): CTA button URL
+{%- endcomment -%}
+
+<div class="cmm__promo">
+  {%- if featured_image != blank -%}
+    <div class="cmm__promo-image-wrapper">
+      {{
+        featured_image
+        | image_url: width: 600
+        | image_tag:
+            loading: 'lazy',
+            class: 'cmm__promo-image',
+            alt: promo_heading,
+            widths: '200, 300, 400, 600',
+            sizes: '(max-width: 989px) 80vw, 300px'
+      }}
+    </div>
+  {%- endif -%}
+
+  <div class="cmm__promo-content">
+    {%- if promo_heading != blank -%}
+      <h4 class="cmm__promo-heading">{{ promo_heading }}</h4>
+    {%- endif -%}
+
+    {%- if promo_subheading != blank -%}
+      <p class="cmm__promo-subheading">{{ promo_subheading }}</p>
+    {%- endif -%}
+
+    {%- if promo_button_text != blank and promo_button_link != blank -%}
+      <a href="{{ promo_button_link }}" class="cmm__promo-btn">
+        {{ promo_button_text }}
+      </a>
+    {%- endif -%}
+  </div>
+</div>

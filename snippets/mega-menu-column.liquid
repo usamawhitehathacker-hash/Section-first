@@ -1,0 +1,29 @@
+{%- comment -%}
+  Mega Menu Column Snippet
+  Renders a single column inside a mega dropdown
+  Params:
+    - col_title (string): Column heading
+    - linklist_handle (string): Handle of the link list to render
+    - column_index (number): Column position index
+{%- endcomment -%}
+
+<div class="cmm__column cmm__column--{{ column_index }}">
+  {%- if col_title != blank -%}
+    <h4 class="cmm__column-heading">{{ col_title }}</h4>
+  {%- endif -%}
+
+  {%- if linklist_handle != blank -%}
+    {%- assign col_menu = linklists[linklist_handle] -%}
+    {%- if col_menu != blank -%}
+      <ul class="cmm__column-list">
+        {%- for link in col_menu.links -%}
+          <li class="cmm__column-item">
+            <a href="{{ link.url }}" class="cmm__column-link">
+              {{ link.title }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  {%- endif -%}
+</div>
